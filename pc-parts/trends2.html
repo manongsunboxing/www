@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Price Trends v2</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trends2.css">
+</head>
+<body>
+  <header>
+    <img src="../banner.jpg" alt="Manong Unboxing Banner">
+    <h1>Price Trends v2</h1>
+    <p class="disclaimer">
+      Data from PH online sellers. Prices and availability may change anytime.
+    </p>
+    <nav>
+      <a href="index.html">&#128202; Table</a>
+      <a href="table2.html">&#129513; Table v2 <span class="beta">beta</span></a>
+      <a href="graphs.html">&#128200; Graphs</a>
+      <a href="trends2.html">&#10024; Trends v2 <span class="beta">beta</span></a>
+      <a href="summary.html">&#129534; Summary</a>
+      <a href="laptops.html">&#128187; Laptops</a>
+      <a href="../index.html">&#8592; Back to manong.dev</a>
+    </nav>
+  </header>
+
+  <main class="t2">
+    <p class="t2-intro">
+      Every model carries <strong>four daily lines</strong> &mdash; cheapest, median, average and
+      dearest across every in-stock listing that day. Gaps are days the model was out of stock
+      everywhere, not missing data. Where a model has only one listing the four lines coincide.
+    </p>
+
+    <div class="t2-filters">
+      <input type="search" id="t2-q" placeholder="Search a model &mdash; RTX5080, DDR5 32GB, 27-1440P&hellip;" autocomplete="off">
+      <select id="t2-cat"><option value="">All categories</option></select>
+      <select id="t2-sort">
+        <option value="days">Sort: most days in stock</option>
+        <option value="pct-up">Sort: biggest rise</option>
+        <option value="pct-dn">Sort: biggest fall</option>
+        <option value="spread">Sort: widest cheapest&ndash;dearest gap</option>
+        <option value="max">Sort: highest price</option>
+        <option value="name">Sort: name</option>
+      </select>
+    </div>
+
+    <div class="t2-grid">
+      <div class="t2-listwrap">
+        <div class="t2-scroll">
+          <table id="t2-list">
+            <thead><tr>
+              <th>Model</th><th>Cheapest &#8369;</th><th>Dearest &#8369;</th><th>Change</th><th>Days</th>
+            </tr></thead>
+            <tbody id="t2-rows"></tbody>
+          </table>
+        </div>
+        <p class="t2-count" id="t2-count"></p>
+      </div>
+
+      <div class="t2-card" id="t2-detail">
+        <p class="t2-count">Loading&hellip;</p>
+      </div>
+    </div>
+
+    <p class="t2-foot" id="t2-foot"></p>
+  </main>
+
+  <script src="trends2.js"></script>
+</body>
+</html>
